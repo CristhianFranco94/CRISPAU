@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Cris & Pau — Galería fotográfica de matrimonio." />
+  
+  <title>Cris & Pau — Nuestra Galería Eterna</title>
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel+Decorative:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="estilos.css" />
+
+  <!-- SCRIPT DE AUTO-REPARACIÓN DE IMÁGENES (SEGURO CONTRA BUCLES) -->
+  <script>
+    function fixImg(img) {
+      if (img.dataset.failed) return;
+
+      let attempt = parseInt(img.dataset.attempt || "0", 10);
+      let src = img.getAttribute('src') || '';
+
+      if (attempt === 0) {
+        img.dataset.attempt = "1";
+        if (src.includes('Imagenes/')) img.src = src.replace('Imagenes/', 'imagenes/');
+        else if (src.includes('imagenes/')) img.src = src.replace('imagenes/', 'Imagenes/');
+        else img.src = 'imagenes/' + src;
+      } else if (attempt === 1) {
+        img.dataset.attempt = "2";
+        if (src.includes('.JPEG')) img.src = src.replace('.JPEG', '.jpeg');
+        else if (src.includes('.jpeg')) img.src = src.replace('.jpeg', '.jpg');
+        else if (src.includes('.jpg')) img.src = src.replace('.jpg', '.JPEG');
+      } else if (attempt === 2) {
+        img.dataset.attempt = "3";
+        if (src.includes('matri-06')) img.src = src.replace('matri-06', 'matri%2006');
+        else if (src.includes('matri%2006')) img.src = src.replace('matri%2006', 'matri-06');
+      } else {
+        img.dataset.failed = "true";
+        img.onerror = null; // Detiene el bucle de intentos si la imagen no existe
+      }
+    }
+  </script>
+</head>
+
+<body class="theme-light">
+
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <audio id="bg-music" loop preload="auto">
+    <source src="https://assets.mixkit.co/music/preview/mixkit-beautiful-dream-493.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="music-toggle" class="music-fab" aria-label="Música de fondo" title="Música de fondo">
+    <span class="music-icon">🌿</span>
+  </button>
+
+  <header class="navbar" id="navbar">
+    <a href="#inicio" class="brand-logo">
+      Cris <span class="heart-pulse">♥</span> Pau
+    </a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-links" id="nav-links">
+      <a href="#reel-video">Recuerdos</a>
+      <a href="#novios">Novios</a>
+      <a href="#preboda">Preboda</a>
+      <a href="#matrimonio">Matrimonio</a>
+      <a href="#mensaje">Promesa</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-content" data-reveal>
+        <div class="badge-tag">
+          <span class="sparkle">✦</span> NUESTRO MATRIMONIO
+        </div>
+        <h1 class="main-title">CRIS <span class="script-and">&</span> PAU</h1>
+        
+        <div class="divider-line">
+          <span class="line"></span>
+          <span class="monogram">C & P</span>
+          <span class="line"></span>
+        </div>
+
+        <p class="verse-quote">“El amor todo lo sufre, todo lo cree, todo lo espera, todo lo soporta.”</p>
+        <span class="verse-ref">1 CORINTIOS 13:7</span>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="#novios">Explorar Galería</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-reveal>
+        <div class="photo-frame-editorial">
+          <img src="Imagenes/CRIS4913.JPEG" class="kenburns-effect" alt="Pau y Cris Foto Principal" onerror="fixImg(this)" />
+          <div class="glass-tag-editorial">
+            <span class="live-dot">●</span> NUESTRO SÍ, PARA SIEMPRE
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CINTA DE REEL CONTINUA -->
+    <section class="marquee-section" id="reel-video">
+      <div class="marquee-title">
+        <h3>RECUERDOS VIVOS <span>— CINTA CONTINUA</span></h3>
+      </div>
+      <div class="marquee-wrapper">
+        <div class="marquee-track">
+          <img src="Imagenes/novios-01.jpeg" alt="Novios 1" onerror="fixImg(this)" loading="lazy" />
+          <img src="Imagenes/pre-06.jpeg" alt="Preboda 6" onerror="fixImg(this)" loading="lazy" />
+          <img src="Imagenes/matri-01.jpeg" alt="Matrimonio 1" onerror="fixImg(this)" loading="lazy" />
+          <img src="Imagenes/novios-05.jpeg" alt="Novios 5" onerror="fixImg(this)" loading="lazy" />
+          <img src="Imagenes/pre-14.jpeg" alt="Preboda 14" onerror="fixImg(this)" loading="lazy" />
+          <img src="Imagenes/matri-05.jpeg" alt="Matrimonio 5" onerror="fixImg(this)" loading="lazy" />
+          <img src="Imagenes/novios-10.jpeg" alt="Novios 10" onerror="fixImg(this)" loading="lazy" />
+          <img src="Imagenes/pre-10.jpeg" alt="Preboda 10" onerror="fixImg(this)" loading="lazy" />
+          <img src="Imagenes/matri-10.jpeg" alt="Matrimonio 10" onerror="fixImg(this)" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO I - NOVIOS -->
+    <section class="gallery-section" id="novios">
+      <div class="section-heading" data-reveal>
+        <span class="script-subtitle">Capítulo I</span>
+        <h2>Cuando éramos novios</h2>
+        <p class="section-desc">Donde comenzó nuestra historia de amor</p>
+        <div class="green-line"></div>
+      </div>
+      <div class="interactive-grid">
+        <a class="grid-card vertical" href="Imagenes/novios-01.jpeg" data-reveal><div class="img-box"><img src="Imagenes/novios-01.jpeg" alt="Novios 1" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/novios-02.jpeg" data-reveal><div class="img-box"><img src="Imagenes/novios-02.jpeg" alt="Novios 2" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/novios-03.jpeg" data-reveal><div class="img-box"><img src="Imagenes/novios-03.jpeg" alt="Novios 3" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card horizontal" href="Imagenes/novios-04.jpeg" data-reveal><div class="img-box"><img src="Imagenes/novios-04.jpeg" alt="Novios 4" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/novios-05.jpeg" data-reveal><div class="img-box"><img src="Imagenes/novios-05.jpeg" alt="Novios 5" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card vertical" href="Imagenes/novios-06.jpeg" data-reveal><div class="img-box"><img src="Imagenes/novios-06.jpeg" alt="Novios 6" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/novios-07.jpeg" data-reveal><div class="img-box"><img src="Imagenes/novios-07.jpeg" alt="Novios 7" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/novios-08.jpeg" data-reveal><div class="img-box"><img src="Imagenes/novios-08.jpeg" alt="Novios 8" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card horizontal" href="Imagenes/novios-09.jpeg" data-reveal><div class="img-box"><img src="Imagenes/novios-09.jpeg" alt="Novios 9" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/novios-10.jpeg" data-reveal><div class="img-box"><img src="Imagenes/novios-10.jpeg" alt="Novios 10" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card vertical" href="Imagenes/novios-11.jpeg" data-reveal><div class="img-box"><img src="Imagenes/novios-11.jpeg" alt="Novios 11" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/novios-12.jpeg" data-reveal><div class="img-box"><img src="Imagenes/novios-12.jpeg" alt="Novios 12" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/novios-13.jpeg" data-reveal><div class="img-box"><img src="Imagenes/novios-13.jpeg" alt="Novios 13" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card horizontal" href="Imagenes/novios-14.jpeg" data-reveal><div class="img-box"><img src="Imagenes/novios-14.jpeg" alt="Novios 14" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/novios-15.jpeg" data-reveal><div class="img-box"><img src="Imagenes/novios-15.jpeg" alt="Novios 15" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card vertical" href="Imagenes/novios-16.jpeg" data-reveal><div class="img-box"><img src="Imagenes/novios-16.jpeg" alt="Novios 16" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/novios-17.jpeg" data-reveal><div class="img-box"><img src="Imagenes/novios-17.jpeg" alt="Novios 17" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO II - PREBODA -->
+    <section class="gallery-section bg-soft" id="preboda">
+      <div class="section-heading" data-reveal>
+        <span class="script-subtitle">Capítulo II</span>
+        <h2>La Preboda</h2>
+        <p class="section-desc">La dulce antesala a nuestra unión eterna</p>
+        <div class="green-line"></div>
+      </div>
+      <div class="interactive-grid">
+        <a class="grid-card" href="Imagenes/pre-01.jpeg" data-reveal><div class="img-box"><img src="Imagenes/pre-01.jpeg" alt="Preboda 1" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card vertical" href="Imagenes/pre-02.jpeg" data-reveal><div class="img-box"><img src="Imagenes/pre-02.jpeg" alt="Preboda 2" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/pre-03.jpeg" data-reveal><div class="img-box"><img src="Imagenes/pre-03.jpeg" alt="Preboda 3" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card horizontal" href="Imagenes/pre-04.jpeg" data-reveal><div class="img-box"><img src="Imagenes/pre-04.jpeg" alt="Preboda 4" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/pre-05.jpeg" data-reveal><div class="img-box"><img src="Imagenes/pre-05.jpeg" alt="Preboda 5" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card vertical" href="Imagenes/pre-06.jpeg" data-reveal><div class="img-box"><img src="Imagenes/pre-06.jpeg" alt="Preboda 6" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/pre-07.jpeg" data-reveal><div class="img-box"><img src="Imagenes/pre-07.jpeg" alt="Preboda 7" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card horizontal" href="Imagenes/pre-08.jpeg" data-reveal><div class="img-box"><img src="Imagenes/pre-08.jpeg" alt="Preboda 8" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/pre-09.jpeg" data-reveal><div class="img-box"><img src="Imagenes/pre-09.jpeg" alt="Preboda 9" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card vertical" href="Imagenes/pre-10.jpeg" data-reveal><div class="img-box"><img src="Imagenes/pre-10.jpeg" alt="Preboda 10" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/pre-11.jpeg" data-reveal><div class="img-box"><img src="Imagenes/pre-11.jpeg" alt="Preboda 11" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card horizontal" href="Imagenes/pre-12.jpeg" data-reveal><div class="img-box"><img src="Imagenes/pre-12.jpeg" alt="Preboda 12" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/pre-13.jpeg" data-reveal><div class="img-box"><img src="Imagenes/pre-13.jpeg" alt="Preboda 13" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card vertical" href="Imagenes/pre-14.jpeg" data-reveal><div class="img-box"><img src="Imagenes/pre-14.jpeg" alt="Preboda 14" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO III - MATRIMONIO -->
+    <section class="gallery-section" id="matrimonio">
+      <div class="section-heading" data-reveal>
+        <span class="script-subtitle">Capítulo Eterno</span>
+        <h2>Nuestro Matrimonio</h2>
+        <p class="section-desc">El pacto bendecido para siempre</p>
+        <div class="green-line"></div>
+      </div>
+      <div class="interactive-grid">
+        <a class="grid-card horizontal" href="Imagenes/matri-01.jpeg" data-reveal><div class="img-box"><img src="Imagenes/matri-01.jpeg" alt="Matrimonio 1" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/matri-02.jpeg" data-reveal><div class="img-box"><img src="Imagenes/matri-02.jpeg" alt="Matrimonio 2" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card vertical" href="Imagenes/matri-03.jpeg" data-reveal><div class="img-box"><img src="Imagenes/matri-03.jpeg" alt="Matrimonio 3" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/matri-04.jpeg" data-reveal><div class="img-box"><img src="Imagenes/matri-04.jpeg" alt="Matrimonio 4" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card horizontal" href="Imagenes/matri-05.jpeg" data-reveal><div class="img-box"><img src="Imagenes/matri-05.jpeg" alt="Matrimonio 5" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/matri-06.jpeg" data-reveal><div class="img-box"><img src="Imagenes/matri-06.jpeg" alt="Matrimonio 6" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card vertical" href="Imagenes/matri-07.jpeg" data-reveal><div class="img-box"><img src="Imagenes/matri-07.jpeg" alt="Matrimonio 7" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/matri-08.jpeg" data-reveal><div class="img-box"><img src="Imagenes/matri-08.jpeg" alt="Matrimonio 8" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card horizontal" href="Imagenes/matri-09.jpeg" data-reveal><div class="img-box"><img src="Imagenes/matri-09.jpeg" alt="Matrimonio 9" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/matri-10.jpeg" data-reveal><div class="img-box"><img src="Imagenes/matri-10.jpeg" alt="Matrimonio 10" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card vertical" href="Imagenes/matri-11.jpeg" data-reveal><div class="img-box"><img src="Imagenes/matri-11.jpeg" alt="Matrimonio 11" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card" href="Imagenes/matri-12.jpeg" data-reveal><div class="img-box"><img src="Imagenes/matri-12.jpeg" alt="Matrimonio 12" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+        <a class="grid-card horizontal" href="Imagenes/matri-13.jpeg" data-reveal><div class="img-box"><img src="Imagenes/matri-13.jpeg" alt="Matrimonio 13" onerror="fixImg(this)" loading="lazy" /><div class="overlay-hover"><span>VER FOTO</span></div></div></a>
+      </div>
+    </section>
+
+    <!-- MENSAJE DE PROMESA -->
+    <section class="promise-section bg-soft" id="mensaje" data-reveal>
+      <div class="promise-card">
+        <span class="quote-mark">“</span>
+        <h3 class="promise-title">Nuestra Promesa</h3>
+        <p class="promise-text">
+          Cada fotografía guarda la promesa de amarnos en cada tiempo, caminando tomados de la mano y escribiendo esta historia que apenas comienza.
+        </p>
+        <div class="signature">Cris & Pau</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <h2 class="footer-title">Cris <span class="footer-amp">&</span> Pau</h2>
+      <p class="footer-quote">“Dios hace todo hermoso a su tiempo” — Eclesiastés 3:11</p>
+      <div class="footer-copy">
+        &copy; Galería Creada con Amor Eterno
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX / VISOR -->
+  <div id="lightbox" class="lightbox-modal" style="display: none;">
+    <button class="lb-btn lb-close" aria-label="Cerrar">&times;</button>
+    <button class="lb-btn lb-play" id="lb-play" aria-label="Reproducción automática">❚❚</button>
+    <button class="lb-btn lb-prev" aria-label="Anterior">&#10094;</button>
+    <button class="lb-btn lb-next" aria-label="Siguiente">&#10095;</button>
+    
+    <div class="lb-stage">
+      <img id="lb-img" src="" alt="Fotografía ampliada" onerror="fixImg(this)" />
+      <div id="lb-caption" class="lb-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    // Navbar Scroll & Menú Móvil
+    const navbar = document.getElementById('navbar');
+    const navToggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      navToggle.classList.toggle('open');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        navToggle.classList.remove('open');
+      });
+    });
+
+    // Control de Música
+    const bgMusic = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-toggle');
+    let isPlaying = false;
+
+    musicBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        bgMusic.pause();
+        musicBtn.classList.remove('playing');
+        isPlaying = false;
+      } else {
+        bgMusic.play().then(() => {
+          musicBtn.classList.add('playing');
+          isPlaying = true;
+        }).catch((err) => {
+          console.warn('Reproducción de audio bloqueada por el navegador:', err);
+        });
+      }
+    });
+
+    // Lightbox / Galería
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCaption = document.getElementById('lb-caption');
+    const closeBtn = document.querySelector('.lb-close');
+    const prevBtn = document.querySelector('.lb-prev');
+    const nextBtn = document.querySelector('.lb-next');
+    const playBtn = document.getElementById('lb-play');
+
+    let group = [];
+    let idx = 0;
+    let timer = null;
+    let isAutoPlaying = false;
+
+    function render() {
+      if (!group.length) return;
+      const card = group[idx];
+      const imgInCard = card.querySelector('img');
+      const src = imgInCard ? imgInCard.src : card.getAttribute('href');
+
+      lbImg.style.opacity = '0';
+      lbImg.style.transform = 'scale(0.96)';
+      
+      setTimeout(() => {
+        lbImg.src = src;
+        lbCaption.textContent = `Fotografía ${idx + 1} de ${group.length}`;
+        lbImg.style.opacity = '1';
+        lbImg.style.transform = 'scale(1)';
+      }, 150);
+    }
+
+    function startAuto() {
+      stopAuto();
+      isAutoPlaying = true;
+      playBtn.textContent = '❚❚';
+      timer = setInterval(() => { next(); }, 3500);
+    }
+
+    function stopAuto() {
+      isAutoPlaying = false;
+      playBtn.textContent = '▶';
+      if (timer) clearInterval(timer);
+    }
+
+    function next() { idx = (idx + 1) % group.length; render(); }
+    function prev() { idx = (idx - 1 + group.length) % group.length; render(); }
+
+    document.querySelectorAll('.interactive-grid').forEach(grid => {
+      const cards = grid.querySelectorAll('.grid-card');
+      cards.forEach((card, i) => {
+        card.addEventListener('click', (e) => {
+          e.preventDefault();
+          group = Array.from(cards);
+          idx = i;
+          render();
+          lightbox.style.display = 'flex';
+          startAuto();
+        });
+      });
+    });
+
+    closeBtn.onclick = () => { lightbox.style.display = 'none'; stopAuto(); };
+    playBtn.onclick = () => { isAutoPlaying ? stopAuto() : startAuto(); };
+    nextBtn.onclick = () => { next(); if(isAutoPlaying) startAuto(); };
+    prevBtn.onclick = () => { prev(); if(isAutoPlaying) startAuto(); };
+
+    // Gestos Táctiles
+    let touchStartX = 0;
+    let touchEndX = 0;
+    
+    lightbox.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, {passive: true});
+    
+    lightbox.addEventListener('touchend', e => {
+      touchEndX = e.changedTouches[0].screenX;
+      if (touchEndX < touchStartX - 40) { next(); if(isAutoPlaying) startAuto(); }
+      if (touchEndX > touchStartX + 40) { prev(); if(isAutoPlaying) startAuto(); }
+    }, {passive: true});
+
+    // Control Teclado
+    window.addEventListener('keydown', (e) => {
+      if (lightbox.style.display === 'flex') {
+        if (e.key === 'ArrowRight') next();
+        if (e.key === 'ArrowLeft') prev();
+        if (e.key === 'Escape') closeBtn.click();
+      }
+    });
+
+    // Reveal Scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
